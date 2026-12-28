@@ -40,12 +40,12 @@ _main_task() {
         filename_extension=$(_get_filename_extension "$filename")
     fi
 
-    # Gaps by dashes (only in the base name, never in the extension).
-    output_file=$(tr -s -- "_ \t" "-" <<<"$filename_base")
+    # Gaps by underlines (only in the base name, never in the extension).
+    output_file=$(tr -s -- "_ \t" "_" <<<"$filename_base")
 
     # Trim the separator from both ends of the base name.
-    output_file=${output_file#"${output_file%%[!-]*}"}
-    output_file=${output_file%"${output_file##*[!-]}"}
+    output_file=${output_file#"${output_file%%[!_]*}"}
+    output_file=${output_file%"${output_file##*[!_]}"}
 
     # Keep the original base name if nothing is left.
     if [[ -z "$output_file" ]]; then
